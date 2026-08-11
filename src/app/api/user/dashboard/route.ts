@@ -42,6 +42,7 @@ export async function GET() {
     const effectiveRate = user.commissionRate !== null ? user.commissionRate : globalRate;
 
     // Monthly earnings for chart
+    const now = new Date();
     const monthlyEarnings: Array<{month: string, amount: number}> = [];
     try {
       const threeStr = new Date(now.getFullYear(), now.getMonth() - 2, 1).toISOString();
