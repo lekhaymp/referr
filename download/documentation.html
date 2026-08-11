@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>سوپرمارکت رفاه - مستندات فنی</title>
+<style>
+  @page { size: A4; margin: 25mm 20mm; }
+  * { box-sizing: border-box; }
+  body { font-family: 'DejaVu Sans', 'FreeSerif', Tahoma, Arial, sans-serif; font-size: 11pt; line-height: 1.8; color: #1a1a1a; direction: rtl; text-align: right; margin: 0; padding: 40px; }
+  h1 { font-size: 24pt; color: #059669; border-bottom: 3px solid #059669; padding-bottom: 10px; margin-top: 40px; }
+  h2 { font-size: 18pt; color: #0d9488; margin-top: 30px; border-right: 4px solid #0d9488; padding-right: 12px; }
+  h3 { font-size: 14pt; color: #14b8a6; margin-top: 20px; }
+  .cover { text-align: center; padding: 80px 0; page-break-after: always; }
+  .cover h1 { font-size: 32pt; border: none; color: #059669; margin-top: 60px; }
+  .cover p { font-size: 14pt; color: #666; margin-top: 20px; }
+  .cover .subtitle { font-size: 16pt; color: #0d9488; margin-top: 10px; }
+  .badge { display: inline-block; background: #ecfdf5; color: #059669; padding: 4px 16px; border-radius: 20px; font-size: 10pt; margin: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 15px 0; font-size: 10pt; }
+  th { background: #059669; color: white; padding: 10px; text-align: right; }
+  td { border: 1px solid #e5e7eb; padding: 8px 10px; }
+  tr:nth-child(even) { background: #f9fafb; }
+  code { background: #f1f5f9; padding: 2px 8px; border-radius: 4px; font-family: 'DejaVu Sans Mono', monospace; font-size: 9pt; direction: ltr; display: inline-block; }
+  pre { background: #1e293b; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; direction: ltr; text-align: left; font-size: 9pt; line-height: 1.6; }
+  .info { background: #ecfdf5; border-right: 4px solid #059669; padding: 12px 16px; margin: 15px 0; border-radius: 0 8px 8px 0; }
+  .warning { background: #fffbeb; border-right: 4px solid #f59e0b; padding: 12px 16px; margin: 15px 0; border-radius: 0 8px 8px 0; }
+  ul { padding-right: 25px; }
+  li { margin-bottom: 6px; }
+  .footer { text-align: center; color: #999; font-size: 9pt; margin-top: 40px; border-top: 1px solid #e5e7eb; padding-top: 15px; }
+  .two-col { display: flex; gap: 20px; }
+  .two-col > div { flex: 1; }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div style="font-size: 60pt; margin-bottom: 20px;">🛒</div>
+  <h1>سوپرمارکت رفاه</h1>
+  <p class="subtitle">سیستم همکاری در فروش و بازاریابی رفرال</p>
+  <p>مستندات فنی و راهنمای نصب</p>
+  <p>نسخه ۱.۰.۰</p>
+  <p style="margin-top: 40px; font-size: 11pt; color: #999;">تاریخ انتشار: مرداد ۱۴۰۵</p>
+</div>
+
+<h1>فهرست مطالب</h1>
+<ul style="font-size: 12pt; line-height: 2.2;">
+  <li><a href="#intro">معرفی سیستم</a></li>
+  <li><a href="#features">امکانات سیستم</a></li>
+  <li><a href="#tech">فناوری‌های مورد استفاده</a></li>
+  <li><a href="#install">راهنمای نصب</a></li>
+  <li><a href="#config">پیکربندی</a></li>
+  <li><a href="#api">مستندات API</a></li>
+  <li><a href="#admin">داشبورد مدیر</a></li>
+  <li><a href="#user">داشبورد کاربر</a></li>
+  <li><a href="#security">امنیت</a></li>
+</ul>
+
+<h1 id="intro">۱. معرفی سیستم</h1>
+<p>سیستم همکاری در فروش سوپرمارکت رفاه یک پلتفرم وب کامل برای مدیریت بازاریابی رفرال است. این سیستم به سوپرمارکت‌ها اجازه می‌دهد تا با ایجاد شبکه‌ای از همکاران، فروش خود را افزایش دهند. هر همکار با معرفی مشتریان جدید از طریق یک کد رفرال اختصاصی، درصدی از مبلغ هر خرید را به عنوان کمیسیون دریافت می‌کند. سیستم شامل دو داشبورد مجزا برای مدیر و همکاران است و تمامی فرآیندهای ثبت‌نام، tracking خریدها، محاسبه کمیسیون، تسویه‌حساب و پشتیبانی را پوشش می‌دهد.</p>
+<p>این سیستم با تمرکز بر تجربه کاربری فارسی و زبان فارسی طراحی شده و از رابط کاربری راست‌به‌چپ (RTL) پشتیبانی می‌کند. تمامی اعداد و تاریخ‌ها به فارسی نمایش داده می‌شوند و فونت‌ها و طراحی بصری متناسب با زبان فارسی بهینه‌سازی شده‌اند.</p>
+
+<h1 id="features">۲. امکانات سیستم</h1>
+
+<h2>۲.۱ داشبورد مدیریت (ادمین)</h2>
+<table>
+  <tr><th>امکان</th><th>توضیحات</th></tr>
+  <tr><td>آمار کلی</td><td>نمایش تعداد کل کاربران، کاربران آنلاین، درآمد کل فروش، کمیسیون‌های پرداخت شده، تعداد خریدهای موفق و تیکت‌های باز</td></tr>
+  <tr><td>برترین معرف‌ها</td><td>نمایش لیست ۵ همکار برتر بر اساس مجموع درآمد کمیسیون</td></tr>
+  <tr><td>آخرین تراکنش‌ها</td><td>نمایش ۵ تراکنش اخیر با جزئیات کامل</td></tr>
+  <tr><td>مدیریت کاربران</td><td>جستجو، فیلتر (فعال/غیرفعال/آنلاین)، ویرایش نام، وضعیت فعال‌سازی، نرخ کمیسیون اختصاصی و موجودی</td></tr>
+  <tr><td>ثبت خرید</td><td>ثبت خرید جدید برای کاربران با قابلیت وارد کردن کد رفرال و محاسبه خودکار کمیسیون</td></tr>
+  <tr><td>لیست تراکنش‌ها</td><td>مشاهده تمامی تراکنش‌ها با فیلتر نوع (خرید/کمیسیون/برداشت) و صفحه‌بندی</td></tr>
+  <tr><td>تنظیم درصد کمیسیون</td><td>تنظیم درصد عمومی برای تمامی کاربران و درصد اختصاصی برای هر کاربر به صورت جداگانه</td></tr>
+  <tr><td>پیام گروهی</td><td>ارسال پیام به تمامی کاربران یا کاربران خاص با ایجاد نوتیفیکیشن</td></tr>
+  <tr><td>مدیریت تیکت‌ها</td><td>مشاهده، پاسخ‌دهی و تغییر وضعیت تیکت‌های کاربران</td></tr>
+  <tr><td>مدیریت نظرات</td><td>بررسی، تایید یا رد نظرات و انتقادات کاربران</td></tr>
+  <tr><td>لاگین‌ها</td><td>مشاهده تاریخچه ورود کاربران شامل IP و مرورگر</td></tr>
+  <tr><td>کاربران آنلاین</td><td>مشاهده لحظه‌ای تعداد و لیست کاربران آنلاین</td></tr>
+  <tr><td>تنظیمات سایت</td><td>مدیریت تنظیمات کلی سایت مانند نام، درصد پیش‌فرض و حداقل مبلغ برداشت</td></tr>
+</table>
+
+<h2>۲.۲ داشبورد همکار (کاربر)</h2>
+<table>
+  <tr><th>امکان</th><th>توضیحات</th></tr>
+  <tr><td>خلاصه داشبورد</td><td>نمایش موجودی، کل درآمد، تعداد معرفی‌ها، درصد کمیسیون موثر و آخرین تراکنش‌ها</td></tr>
+  <tr><td>کد معرف</td><td>نمایش کد رفرال ۸ کاراکتری با دکمه کپی، لیست کاربران معرفی‌شده و درآمد از هر کدام</td></tr>
+  <tr><td>تراکنش‌ها</td><td>مشاهده تاریخچه تمامی تراکنش‌ها با فیلتر نوع و صفحه‌بندی</td></tr>
+  <tr><td>سیستم تیکت</td><td>ایجاد تیکت جدید، مشاهده لیست تیکت‌ها، مکالمه با پشتیبانی</td></tr>
+  <tr><td>پیام‌ها و اعلان‌ها</td><td>دریافت پیام‌های گروهی از مدیریت با نشانگر خوانده نشده</td></tr>
+  <tr><td>ثبت نظر و انتقاد</td><td>ارسال نظر با امتیاز ۱ تا ۵ ستاره، مشاهده نظرات تایید شده</td></tr>
+  <tr><td>تسویه‌حساب</td><td>درخواست برداشت موجودی، مشاهده تاریخچه درخواست‌های تسویه</td></tr>
+</table>
+
+<h2>۲.۳ ویژگی‌های فنی</h2>
+<ul>
+  <li>طراحی کاملا واکنش‌گرا (Responsive) برای موبایل و دسکتاپ</li>
+  <li>رابط کاربری راست‌به‌چپ (RTL) با پشتیبانی کامل از زبان فارسی</li>
+  <li>تبدیل خودکار اعداد به فارسی در تمامی بخش‌ها</li>
+  <li>انیمیشن‌های نرم با Framer Motion</li>
+  <li>منوی سایدبار با حالت کشویی در موبایل</li>
+  <li>سیستم نوتیفیکیشن لحظه‌ای</li>
+  <li>طراحی مدرن با رنگ‌بندی سبز زمردی و فیروزه‌ای</li>
+</ul>
+
+<h1 id="tech" class="page-break">۳. فناوری‌های مورد استفاده</h1>
+<table>
+  <tr><th>تکنولوژی</th><th>نسخه</th><th>نقش</th></tr>
+  <tr><td>Next.js</td><td>۱۶</td><td>فریمورک اصلی برنامه وب با App Router</td></tr>
+  <tr><td>TypeScript</td><td>۵</td><td>زبان برنامه‌نویسی با تایپ‌دهی ایستا</td></tr>
+  <tr><td>Prisma ORM</td><td>۶</td><td>مدیریت دیتابیس و کوئری‌ها</td></tr>
+  <tr><td>SQLite</td><td>-</td><td>دیتابیس سبک و بدون نیاز به سرور مجزا</td></tr>
+  <tr><td>Tailwind CSS</td><td>۴</td><td>فریمورک استایل‌دهی utility-first</td></tr>
+  <tr><td>shadcn/ui</td><td>آخرین</td><td>کتابخانه کامپوننت‌های UI</td></tr>
+  <tr><td>Zustand</td><td>۵</td><td>مدیریت state کلاینت</td></tr>
+  <tr><td>Framer Motion</td><td>۱۲</td><td>انیمیشن‌ها و انتقال‌ها</td></tr>
+  <tr><td>bcryptjs</td><td>۳</td><td>هش کردن رمز عبور</td></tr>
+  <tr><td>Lucide React</td><td>آخرین</td><td>آیکون‌ها</td></tr>
+  <tr><td>Recharts</td><td>۲</td><td>نمودارهای دیتا ویژوالایزیشن</td></tr>
+</table>
+
+<h1 id="install">۴. راهنمای نصب</h1>
+
+<h2>۴.۱ پیش‌نیازها</h2>
+<ul>
+  <li>Node.js نسخه ۱۸ یا بالاتر</li>
+  <li>Bun (نسخه ۱.۳ یا بالاتر) - پیشنهاد شده برای سرعت بالاتر</li>
+  <li>git</li>
+</ul>
+
+<h2>۴.۲ مراحل نصب</h2>
+<pre># کلون کردن پروژه
+git clone &lt;repository-url&gt;
+cd supermarket-referral
+
+# نصب وابستگی‌ها
+bun install
+
+# پیکربندی متغیرهای محیطی
+cp .env.example .env
+# ویرایش فایل .env و تنظیم DATABASE_URL
+
+# اعمال تغییرات دیتابیس
+bun run db:push
+
+# ساخت کاربر مدیر پیش‌فرض
+bun run scripts/seed-admin.ts
+
+# اجرای سرور توسعه
+bun run dev
+</pre>
+
+<div class="info">
+  <strong>نکته:</strong> پس از اجرای seed-admin.ts، یک حساب مدیر با شماره <code>09999999999</code> و رمز عبور <code>admin123</code> ایجاد می‌شود. لطفا پس از اولین ورود، رمز عبور را تغییر دهید.
+</div>
+
+<h2>۴.۳ ساخت دیتابیس</h2>
+<p>پروژه از Prisma ORM با دیتابیس SQLite استفاده می‌کند. فایل دیتابیس در مسیر <code>db/custom.db</code> ذخیره می‌شود. برای اعمال تغییرات schema:</p>
+<pre>bun run db:push
+</pre>
+
+<h2>۴.۴ اجرای تولید</h2>
+<pre># ساخت نسخه تولید
+bun run build
+
+# اجرای سرور تولید
+bun run start
+</pre>
+
+<h1 id="config" class="page-break">۵. پیکربندی</h1>
+
+<h2>۵.۱ متغیرهای محیطی</h2>
+<table>
+  <tr><th>متغیر</th><th>توضیح</th><th>پیش‌فرض</th></tr>
+  <tr><td>DATABASE_URL</td><td>آدرس اتصال به دیتابیس SQLite</td><td>file:./db/custom.db</td></tr>
+</table>
+
+<h2>۵.۲ تنظیمات از طریق داشبورد مدیر</h2>
+<p>مدیر سیستم می‌تواند تنظیمات زیر را از بخش «تنظیمات» در داشبورد مدیریت تغییر دهد:</p>
+<table>
+  <tr><th>تنظیم</th><th>توضیح</th><th>مقدار پیش‌فرض</th></tr>
+  <tr><td>globalCommissionRate</td><td>درصد کمیسیون عمومی برای تمامی همکاران</td><td>۵</td></tr>
+  <tr><td>siteName</td><td>نام سایت</td><td>سوپرمارکت رفاه</td></tr>
+  <tr><td>minWithdrawAmount</td><td>حداقل مبلغ قابل برداشت (تومان)</td><td>۵۰۰۰۰</td></tr>
+  <tr><td>siteDescription</td><td>توضیحات سایت</td><td>سیستم همکاری در فروش</td></tr>
+</table>
+
+<h1 id="api">۶. مستندات API</h1>
+
+<h2>۶.۱ احراز هویت</h2>
+<table>
+  <tr><th>روش</th><th>مسیر</th><th>توضیح</th></tr>
+  <tr><td>POST</td><td><code>/api/auth/register</code></td><td>ثبت‌نام کاربر جدید</td></tr>
+  <tr><td>POST</td><td><code>/api/auth/login</code></td><td>ورود به حساب</td></tr>
+  <tr><td>GET</td><td><code>/api/auth/me</code></td><td>اطلاعات کاربر فعلی</td></tr>
+  <tr><td>DELETE</td><td><code>/api/auth/me</code></td><td>خروج از حساب</td></tr>
+</table>
+
+<h3>نمونه ثبت‌نام</h3>
+<pre>{
+  "name": "علی محمدی",
+  "phone": "09123456789",
+  "password": "123456",
+  "referralCode": "ABCDEFGH"  // اختیاری
+}</pre>
+
+<h2>۶.۲ API های مدیر</h2>
+<table>
+  <tr><th>روش</th><th>مسیر</th><th>توضیح</th></tr>
+  <tr><td>GET</td><td><code>/api/admin/stats</code></td><td>آمار کلی داشبورد</td></tr>
+  <tr><td>GET/PUT</td><td><code>/api/admin/users</code></td><td>لیست و ویرایش کاربران</td></tr>
+  <tr><td>GET/POST</td><td><code>/api/admin/transactions</code></td><td>ثبت و مشاهده تراکنش‌ها</td></tr>
+  <tr><td>GET/POST</td><td><code>/api/admin/commission</code></td><td>تنظیم درصد کمیسیون</td></tr>
+  <tr><td>GET/POST</td><td><code>/api/admin/messages</code></td><td>ارسال و مشاهده پیام‌ها</td></tr>
+  <tr><td>GET/PUT/POST</td><td><code>/api/admin/tickets</code></td><td>مدیریت تیکت‌ها</td></tr>
+  <tr><td>GET/PUT</td><td><code>/api/admin/reviews</code></td><td>مدیریت نظرات</td></tr>
+  <tr><td>GET</td><td><code>/api/admin/login-logs</code></td><td>لاگین‌ها</td></tr>
+  <tr><td>GET</td><td><code>/api/admin/online</code></td><td>کاربران آنلاین</td></tr>
+  <tr><td>GET/POST</td><td><code>/api/admin/settings</code></td><td>تنظیمات</td></tr>
+</table>
+
+<h2>۶.۳ API های کاربر</h2>
+<table>
+  <tr><th>روش</th><th>مسیر</th><th>توضیح</th></tr>
+  <tr><td>GET</td><td><code>/api/user/dashboard</code></td><td>داده‌های داشبورد</td></tr>
+  <tr><td>GET</td><td><code>/api/user/referral</code></td><td>اطلاعات رفرال</td></tr>
+  <tr><td>GET</td><td><code>/api/user/transactions</code></td><td>تراکنش‌ها</td></tr>
+  <tr><td>GET/POST</td><td><code>/api/user/tickets</code></td><td>تیکت‌ها</td></tr>
+  <tr><td>GET/POST</td><td><code>/api/user/ticket-messages</code></td><td>پیام‌های تیکت</td></tr>
+  <tr><td>GET/PUT</td><td><code>/api/user/messages</code></td><td>پیام‌ها و اعلان‌ها</td></tr>
+  <tr><td>GET</td><td><code>/api/user/notifications</code></td><td>تعداد اعلان‌ها</td></tr>
+  <tr><td>GET/POST</td><td><code>/api/user/reviews</code></td><td>نظرات</td></tr>
+  <tr><td>POST</td><td><code>/api/user/withdraw</code></td><td>درخواست تسویه</td></tr>
+</table>
+
+<h1 id="admin" class="page-break">۷. داشبورد مدیر</h1>
+<p>داشبورد مدیر پس از ورود با حساب کاربری با نقش ADMIN نمایش داده می‌شود. این داشبورد شامل منوی سایدبار در سمت راست با موارد زیر است:</p>
+<ul>
+  <li><strong>داشبورد:</strong> نمایش خلاصه وضعیت سیستم شامل آمار کاربران، درآمد، کمیسیون‌ها و تراکنش‌های اخیر</li>
+  <li><strong>کاربران:</strong> مدیریت کامل کاربران با قابلیت جستجو، فیلتر و ویرایش</li>
+  <li><strong>تراکنش‌ها:</strong> ثبت خرید جدید و مشاهده تمامی تراکنش‌ها</li>
+  <li><strong>تنظیم درصد:</strong> تنظیم نرخ کمیسیون عمومی و اختصاصی</li>
+  <li><strong>پیام گروهی:</strong> ارسال پیام به کاربران</li>
+  <li><strong>تیکت‌ها:</strong> پاسخ‌دهی به تیکت‌های پشتیبانی</li>
+  <li><strong>نظرات:</strong> بررسی و مدیریت نظرات کاربران</li>
+  <li><strong>لاگین‌ها:</strong> مشاهده تاریخچه ورود به سیستم</li>
+  <li><strong>تنظیمات:</strong> پیکربندی کلی سیستم</li>
+</ul>
+
+<h1 id="user">۸. داشبورد کاربر</h1>
+<p>داشبورد همکار شامل موارد زیر است:</p>
+<ul>
+  <li><strong>داشبورد:</strong> نمایش خلاصه حساب شامل موجودی، درآمد کل و کد رفرال</li>
+  <li><strong>کد معرف:</strong> نمایش کد رفرال اختصاصی با قابلیت کپی و اشتراک‌گذاری</li>
+  <li><strong>تراکنش‌ها:</strong> مشاهده تاریخچه خریدها، کمیسیون‌ها و برداشت‌ها</li>
+  <li><strong>تیکت‌ها:</strong> ارسال تیکت پشتیبانی و مکالمه با مدیریت</li>
+  <li><strong>پیام‌ها:</strong> دریافت پیام‌های گروهی و اعلان‌ها</li>
+  <li><strong>نظرات:</strong> ثبت نظر و امتیاز درباره خدمت</li>
+  <li><strong>تسویه‌حساب:</strong> درخواست برداشت موجودی</li>
+</ul>
+
+<h1 id="security">۹. امنیت</h1>
+<ul>
+  <li>رمز عبور با bcrypt هش می‌شود</li>
+  <li>سشن با کوکی httpOnly و عمر ۷ روز ذخیره می‌شود</li>
+  <li>تمامی API های مدیر بررسی نقش ADMIN انجام می‌دهند</li>
+  <li>تمامی API های کاربر بررسی احراز هویت انجام می‌دهند</li>
+  <li>ورودی‌ها در سمت سرور اعتبارسنجی می‌شوند</li>
+</ul>
+
+<div class="warning">
+  <strong>هشدار:</strong> این نسخه برای محیط توسعه و تست طراحی شده. برای استفاده در محیط تولید، لطفا موارد زیر را اعمال کنید: استفاده از HTTPS، تغییر رمز عبور مدیر پیش‌فرض، محدودیت نرخ درخواست (Rate Limiting) و بکاپ‌گیری منظم از دیتابیس.
+</div>
+
+<div class="footer">
+  سوپرمارکت رفاه - سیستم همکاری در فروش | مستندات فنی نسخه ۱.۰.۰
+</div>
+
+</body>
+</html>

@@ -1,0 +1,991 @@
+   710→      const res = await fetch(`/api/user/transactions?${params}`);
+   711→      if (!res.ok) throw new Error();
+   712→      const data = await res.json();
+   713→      setTransactions(data.transactions || data.data || []);
+   714→      setTotalPages(data.totalPages || Math.ceil((data.total || 0) / 20) || 1);
+   715→    } catch {
+   716→      setError(true);
+   717→      toast.error('خطا در دریافت تراکنش‌ها');
+   718→    } finally {
+   719→      setLoading(false);
+   720→    }
+   721→  }, [page, typeFilter]);
+   722→
+   723→  useEffect(() => {
+   724→    fetchTransactions();
+   725→  }, [fetchTransactions]);
+   726→
+   727→  const tabs = [
+   728→    { value: 'all', label: 'همه' },
+   729→    { value: 'PURCHASE', label: 'خرید' },
+   730→    { value: 'COMMISSION', label: 'کمیسیون' },
+   731→    { value: 'WITHDRAWAL', label: 'برداشت' },
+   732→  ];
+   733→
+   734→  return (
+   735→    <FadeIn>
+   736→      <div dir="rtl" className="space-y-6">
+   737→        <Card>
+   738→          <CardHeader>
+   739→            <CardTitle className="text-base font-bold text-gray-800">تراکنش‌های من</CardTitle>
+   740→          </CardHeader>
+   741→          <CardContent>
+   742→            {/* Type Filter Tabs */}
+   743→            <Tabs value={typeFilter} onValueChange={(v) => { setTypeFilter(v); setPage(1); }}>
+   744→              <TabsList className="mb-4">
+   745→                {tabs.map((tab) => (
+   746→                  <TabsTrigger key={tab.value} value={tab.value}>
+   747→                    {tab.label}
+   748→                  </TabsTrigger>
+   749→                ))}
+   750→              </TabsList>
+   751→            </Tabs>
+   752→
+   753→            {loading ? (
+   754→              <TableSkeleton rows={6} />
+   755→            ) : error ? (
+   756→              <ErrorState message="خطا در دریافت تراکنش‌ها" onRetry={fetchTransactions} />
+   757→            ) : transactions.length === 0 ? (
+   758→              <EmptyState icon={ShoppingBag} message="تراکنشی یافت نشد" />
+   759→            ) : (
+   760→              <>
+   761→                <div className="overflow-x-auto">
+   762→                  <Table>
+   763→                    <TableHeader>
+   764→                      <TableRow>
+   765→                        <TableHead className="text-right">نوع</TableHead>
+   766→                        <TableHead className="text-right">مبلغ</TableHead>
+   767→                        <TableHead className="text-right">توضیحات</TableHead>
+   768→                        <TableHead className="text-right">وضعیت</TableHead>
+   769→                        <TableHead className="text-right">تاریخ</TableHead>
+   770→                      </TableRow>
+   771→                    </TableHeader>
+   772→                    <TableBody>
+   773→                      {transactions.map((tx: any, i: number) => (
+   774→                        <TableRow key={tx.id || i}>
+   775→                          <TableCell>
+   776→                            <TransactionTypeBadge type={tx.type} />
+   777→                          </TableCell>
+   778→                          <TableCell>
+   779→                            <span
+   780→                              className={`font-semibold ${
+   781→                                tx.type === 'COMMISSION' || tx.type === 'DEPOSIT'
+   782→                                  ? 'text-emerald-600'
+   783→                                  : 'text-red-500'
+   784→                              }`}
+   785→                            >
+   786→                              {tx.type === 'COMMISSION' || tx.type === 'DEPOSIT' ? '+' : '-'}
+   787→                              {formatPrice(tx.amount)}
+   788→                            </span>
+   789→                          </TableCell>
+   790→                          <TableCell className="max-w-[200px] truncate text-gray-600">
+   791→                            {tx.description || '—'}
+   792→                          </TableCell>
+   793→                          <TableCell>
+   794→                            <TransactionStatusBadge status={tx.status} />
+   795→                          </TableCell>
+   796→                          <TableCell className="text-gray-500">
+   797→                            {formatDate(tx.createdAt)}
+   798→                          </TableCell>
+   799→                        </TableRow>
+   800→                      ))}
+   801→                    </TableBody>
+   802→                  </Table>
+   803→                </div>
+   804→
+   805→                {/* Pagination */}
+   806→                {totalPages > 1 && (
+   807→                  <div className="mt-4 flex items-center justify-center gap-2">
+   808→                    <Button
+   809→                      variant="outline"
+   810→                      size="sm"
+   811→                      disabled={page >= totalPages}
+   812→                      onClick={() => setPage((p) => p + 1)}
+   813→                    >
+   814→                      <ArrowRight className="ml-1 h-4 w-4" />
+   815→                      بعدی
+   816→                    </Button>
+   817→                    <span className="text-sm text-gray-500">
+   818→                      صفحه {toPersianNum(page)} از {toPersianNum(totalPages)}
+   819→                    </span>
+   820→                    <Button
+   821→                      variant="outline"
+   822→                      size="sm"
+   823→                      disabled={page <= 1}
+   824→                      onClick={() => setPage((p) => p - 1)}
+   825→                    >
+   826→                      قبلی
+   827→                      <ArrowLeft className="mr-1 h-4 w-4" />
+   828→                    </Button>
+   829→                  </div>
+   830→                )}
+   831→              </>
+   832→            )}
+   833→          </CardContent>
+   834→        </Card>
+   835→      </div>
+   836→    </FadeIn>
+   837→  );
+   838→}
+   839→
+   840→// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   841→// 4. UserTicketsView
+   842→// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   843→
+   844→export function UserTicketsView() {
+   845→  const { setView, setSelectedTicketId } = useAppStore();
+   846→  const [tickets, setTickets] = useState<any[]>([]);
+   847→  const [loading, setLoading] = useState(true);
+   848→  const [error, setError] = useState(false);
+   849→  const [dialogOpen, setDialogOpen] = useState(false);
+   850→  const [form, setForm] = useState({ subject: '', message: '', priority: 'MEDIUM' });
+   851→  const [submitting, setSubmitting] = useState(false);
+   852→
+   853→  const fetchTickets = useCallback(async () => {
+   854→    setLoading(true);
+   855→    setError(false);
+   856→    try {
+   857→      const res = await fetch('/api/user/tickets');
+   858→      if (!res.ok) throw new Error();
+   859→      const data = await res.json();
+   860→      setTickets(data.tickets || data.data || []);
+   861→    } catch {
+   862→      setError(true);
+   863→      toast.error('خطا در دریافت تیکت‌ها');
+   864→    } finally {
+   865→      setLoading(false);
+   866→    }
+   867→  }, []);
+   868→
+   869→  useEffect(() => {
+   870→    fetchTickets();
+   871→  }, [fetchTickets]);
+   872→
+   873→  const handleSubmit = async () => {
+   874→    if (!form.subject.trim()) {
+   875→      toast.error('لطفاً موضوع تیکت را وارد کنید');
+   876→      return;
+   877→    }
+   878→    if (!form.message.trim()) {
+   879→      toast.error('لطفاً پیام تیکت را وارد کنید');
+   880→      return;
+   881→    }
+   882→    setSubmitting(true);
+   883→    try {
+   884→      const res = await fetch('/api/user/tickets', {
+   885→        method: 'POST',
+   886→        headers: { 'Content-Type': 'application/json' },
+   887→        body: JSON.stringify({
+   888→          subject: form.subject,
+   889→          message: form.message,
+   890→          priority: form.priority,
+   891→        }),
+   892→      });
+   893→      if (!res.ok) throw new Error();
+   894→      toast.success('تیکت با موفقیت ایجاد شد');
+   895→      setDialogOpen(false);
+   896→      setForm({ subject: '', message: '', priority: 'MEDIUM' });
+   897→      fetchTickets();
+   898→    } catch {
+   899→      toast.error('خطا در ایجاد تیکت');
+   900→    } finally {
+   901→      setSubmitting(false);
+   902→    }
+   903→  };
+   904→
+   905→  const openTicketDetail = (ticketId: string) => {
+   906→    setSelectedTicketId(ticketId);
+   907→    setView('user-ticket-detail');
+   908→  };
+   909→
+   910→  return (
+   911→    <FadeIn>
+   912→      <div dir="rtl" className="space-y-6">
+   913→        <Card>
+   914→          <CardHeader className="flex flex-row items-center justify-between">
+   915→            <CardTitle className="text-base font-bold text-gray-800">تیکت‌های پشتیبانی</CardTitle>
+   916→            <Button
+   917→              className="gap-2 bg-emerald-600 hover:bg-emerald-700"
+   918→              onClick={() => setDialogOpen(true)}
+   919→            >
+   920→              <Plus className="h-4 w-4" />
+   921→              ایجاد تیکت جدید
+   922→            </Button>
+   923→          </CardHeader>
+   924→          <CardContent>
+   925→            {loading ? (
+   926→              <TableSkeleton rows={5} />
+   927→            ) : error ? (
+   928→              <ErrorState message="خطا در دریافت تیکت‌ها" onRetry={fetchTickets} />
+   929→            ) : tickets.length === 0 ? (
+   930→              <EmptyState icon={Ticket} message="تیکتی ثبت نشده است" />
+   931→            ) : (
+   932→              <div className="space-y-3">
+   933→                {tickets.map((ticket: any) => (
+   934→                  <div
+   935→                    key={ticket.id}
+   936→                    onClick={() => openTicketDetail(ticket.id)}
+   937→                    className="flex cursor-pointer items-center justify-between rounded-lg border border-gray-100 p-4 transition-all hover:border-emerald-200 hover:bg-emerald-50/50"
+   938→                  >
+   939→                    <div className="flex items-center gap-3">
+   940→                      <div className="rounded-lg bg-emerald-50 p-2">
+   941→                        <MessageSquare className="h-5 w-5 text-emerald-600" />
+   942→                      </div>
+   943→                      <div>
+   944→                        <p className="font-semibold text-gray-800">{ticket.subject}</p>
+   945→                        <div className="mt-1 flex items-center gap-3 text-xs text-gray-400">
+   946→                          <span className="flex items-center gap-1">
+   947→                            <Clock className="h-3 w-3" />
+   948→                            {formatDate(ticket.createdAt)}
+   949→                          </span>
+   950→                          {ticket.messageCount !== undefined && (
+   951→                            <span className="flex items-center gap-1">
+   952→                              <MessageSquare className="h-3 w-3" />
+   953→                              {toPersianNum(ticket.messageCount)} پیام
+   954→                            </span>
+   955→                          )}
+   956→                        </div>
+   957→                      </div>
+   958→                    </div>
+   959→                    <div className="flex items-center gap-2">
+   960→                      <PriorityBadge priority={ticket.priority} />
+   961→                      <TicketStatusBadge status={ticket.status} />
+   962→                    </div>
+   963→                  </div>
+   964→                ))}
+   965→              </div>
+   966→            )}
+   967→          </CardContent>
+   968→        </Card>
+   969→
+   970→        {/* New Ticket Dialog */}
+   971→        <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+   972→          <DialogContent className="sm:max-w-md">
+   973→            <DialogHeader>
+   974→              <DialogTitle className="text-right">ایجاد تیکت جدید</DialogTitle>
+   975→            </DialogHeader>
+   976→            <div className="space-y-4">
+   977→              <div className="space-y-2">
+   978→                <Label>موضوع</Label>
+   979→                <Input
+   980→                  placeholder="موضوع تیکت خود را وارد کنید"
+   981→                  value={form.subject}
+   982→                  onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))}
+   983→                />
+   984→              </div>
+   985→              <div className="space-y-2">
+   986→                <Label>اولویت</Label>
+   987→                <Select
+   988→                  value={form.priority}
+   989→                  onValueChange={(v) => setForm((f) => ({ ...f, priority: v }))}
+   990→                >
+   991→                  <SelectTrigger>
+   992→                    <SelectValue />
+   993→                  </SelectTrigger>
+   994→                  <SelectContent>
+   995→                    <SelectItem value="LOW">کم</SelectItem>
+   996→                    <SelectItem value="MEDIUM">متوسط</SelectItem>
+   997→                    <SelectItem value="HIGH">زیاد</SelectItem>
+   998→                    <SelectItem value="CRITICAL">بحرانی</SelectItem>
+   999→                  </SelectContent>
+  1000→                </Select>
+  1001→              </div>
+  1002→              <div className="space-y-2">
+  1003→                <Label>پیام</Label>
+  1004→                <Textarea
+  1005→                  placeholder="توضیحات مشکل یا سوال خود را بنویسید..."
+  1006→                  rows={5}
+  1007→                  value={form.message}
+  1008→                  onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+  1009→                />
+  1010→              </div>
+  1011→            </div>
+  1012→            <DialogFooter className="gap-2">
+  1013→              <Button variant="outline" onClick={() => setDialogOpen(false)}>
+  1014→                انصراف
+  1015→              </Button>
+  1016→              <Button
+  1017→                className="bg-emerald-600 hover:bg-emerald-700"
+  1018→                onClick={handleSubmit}
+  1019→                disabled={submitting}
+  1020→              >
+  1021→                {submitting ? 'در حال ارسال...' : 'ارسال تیکت'}
+  1022→              </Button>
+  1023→            </DialogFooter>
+  1024→          </DialogContent>
+  1025→        </Dialog>
+  1026→      </div>
+  1027→    </FadeIn>
+  1028→  );
+  1029→}
+  1030→
+  1031→// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1032→// 5. UserTicketDetailView
+  1033→// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1034→
+  1035→export function UserTicketDetailView() {
+  1036→  const { selectedTicketId, setView } = useAppStore();
+  1037→  const [messages, setMessages] = useState<any[]>([]);
+  1038→  const [loading, setLoading] = useState(true);
+  1039→  const [error, setError] = useState(false);
+  1040→  const [reply, setReply] = useState('');
+  1041→  const [sending, setSending] = useState(false);
+  1042→  const [ticketInfo, setTicketInfo] = useState<any>(null);
+  1043→  const messagesEndRef = useRef<HTMLDivElement>(null);
+  1044→
+  1045→  const fetchMessages = useCallback(async () => {
+  1046→    if (!selectedTicketId) return;
+  1047→    setLoading(true);
+  1048→    setError(false);
+  1049→    try {
+  1050→      const res = await fetch(`/api/user/ticket-messages?ticketId=${selectedTicketId}`);
+  1051→      if (!res.ok) throw new Error();
+  1052→      const data = await res.json();
+  1053→      setMessages(data.messages || data.data || []);
+  1054→      if (data.ticket) setTicketInfo(data.ticket);
+  1055→      else if (data.messages?.[0]?.ticket) setTicketInfo(data.messages[0].ticket);
+  1056→    } catch {
+  1057→      setError(true);
+  1058→      toast.error('خطا در دریافت پیام‌ها');
+  1059→    } finally {
+  1060→      setLoading(false);
+  1061→    }
+  1062→  }, [selectedTicketId]);
+  1063→
+  1064→  useEffect(() => {
+  1065→    fetchMessages();
+  1066→  }, [fetchMessages]);
+  1067→
+  1068→  useEffect(() => {
+  1069→    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  1070→  }, [messages]);
+  1071→
+  1072→  const handleSendReply = async () => {
+  1073→    if (!reply.trim()) {
+  1074→      toast.error('لطفاً پیام خود را وارد کنید');
+  1075→      return;
+  1076→    }
+  1077→    if (!selectedTicketId) return;
+  1078→    setSending(true);
+  1079→    try {
+  1080→      const res = await fetch('/api/user/ticket-messages', {
+  1081→        method: 'POST',
+  1082→        headers: { 'Content-Type': 'application/json' },
+  1083→        body: JSON.stringify({ ticketId: selectedTicketId, message: reply }),
+  1084→      });
+  1085→      if (!res.ok) throw new Error();
+  1086→      toast.success('پیام ارسال شد');
+  1087→      setReply('');
+  1088→      fetchMessages();
+  1089→    } catch {
+  1090→      toast.error('خطا در ارسال پیام');
+  1091→    } finally {
+  1092→      setSending(false);
+  1093→    }
+  1094→  };
+  1095→
+  1096→  if (!selectedTicketId) {
+  1097→    return (
+  1098→      <FadeIn>
+  1099→        <ErrorState message="تیکت مشخص نشده است" />
+  1100→      </FadeIn>
+  1101→    );
+  1102→  }
+  1103→
+  1104→  return (
+  1105→    <FadeIn>
+  1106→      <div dir="rtl" className="flex h-full flex-col">
+  1107→        {/* Header */}
+  1108→        <div className="mb-4 flex items-center justify-between">
+  1109→          <div className="flex items-center gap-3">
+  1110→            <Button variant="ghost" size="icon" onClick={() => setView('user-tickets')}>
+  1111→              <ArrowRight className="h-5 w-5" />
+  1112→            </Button>
+  1113→            <div>
+  1114→              <h2 className="text-lg font-bold text-gray-800">
+  1115→                {ticketInfo?.subject || 'جزئیات تیکت'}
+  1116→              </h2>
+  1117→              <div className="mt-1 flex items-center gap-2">
+  1118→                {ticketInfo?.status && <TicketStatusBadge status={ticketInfo.status} />}
+  1119→                {ticketInfo?.priority && <PriorityBadge priority={ticketInfo.priority} />}
+  1120→              </div>
+  1121→            </div>
+  1122→          </div>
+  1123→        </div>
+  1124→
+  1125→        {/* Messages Area */}
+  1126→        <Card className="flex flex-1 flex-col">
+  1127→          <ScrollArea className="flex-1 p-4">
+  1128→            {loading ? (
+  1129→              <div className="space-y-4">
+  1130→                {Array.from({ length: 4 }).map((_, i) => (
+  1131→                  <div key={i} className={`flex ${i % 2 === 0 ? 'justify-start' : 'justify-end'}`}>
+  1132→                    <Skeleton className="h-16 w-3/4 rounded-xl" />
+  1133→                  </div>
+  1134→                ))}
+  1135→              </div>
+  1136→            ) : error ? (
+  1137→              <ErrorState message="خطا در دریافت پیام‌ها" onRetry={fetchMessages} />
+  1138→            ) : messages.length === 0 ? (
+  1139→              <EmptyState icon={MessageSquare} message="هنوز پیامی ارسال نشده است" />
+  1140→            ) : (
+  1141→              <div className="space-y-4">
+  1142→                {messages.map((msg: any, i: number) => {
+  1143→                  const isUser = msg.senderType === 'USER' || msg.senderType === 'user' || !msg.isAdmin;
+  1144→                  return (
+  1145→                    <div
+  1146→                      key={msg.id || i}
+  1147→                      className={`flex ${isUser ? 'justify-start' : 'justify-end'}`}
+  1148→                    >
+  1149→                      <div
+  1150→                        className={`max-w-[75%] rounded-2xl px-4 py-3 ${
+  1151→                          isUser
+  1152→                            ? 'rounded-br-sm bg-emerald-50 border border-emerald-100'
+  1153→                            : 'rounded-bl-sm bg-gray-100 border border-gray-200'
+  1154→                        }`}
+  1155→                      >
+  1156→                        <p className={`text-sm ${isUser ? 'text-gray-800' : 'text-gray-700'}`}>
+  1157→                          {msg.message || msg.content}
+  1158→                        </p>
+  1159→                        <p className={`mt-1 text-xs ${isUser ? 'text-emerald-400' : 'text-gray-400'}`}>
+  1160→                          {formatDate(msg.createdAt)}
+  1161→                          {isUser ? '' : ' • پشتیبانی'}
+  1162→                        </p>
+  1163→                      </div>
+  1164→                    </div>
+  1165→                  );
+  1166→                })}
+  1167→                <div ref={messagesEndRef} />
+  1168→              </div>
+  1169→            )}
+  1170→          </ScrollArea>
+  1171→
+  1172→          {/* Reply Input */}
+  1173→          <div className="border-t border-gray-100 p-4">
+  1174→            {ticketInfo?.status === 'CLOSED' ? (
+  1175→              <div className="text-center text-sm text-gray-400">
+  1176→                این تیکت بسته شده و امکان ارسال پیام وجود ندارد.
+  1177→              </div>
+  1178→            ) : (
+  1179→              <div className="flex gap-2">
+  1180→                <Input
+  1181→                  placeholder="پیام خود را بنویسید..."
+  1182→                  value={reply}
+  1183→                  onChange={(e) => setReply(e.target.value)}
+  1184→                  onKeyDown={(e) => {
+  1185→                    if (e.key === 'Enter' && !e.shiftKey) {
+  1186→                      e.preventDefault();
+  1187→                      handleSendReply();
+  1188→                    }
+  1189→                  }}
+  1190→                  className="flex-1"
+  1191→                />
+  1192→                <Button
+  1193→                  className="bg-emerald-600 hover:bg-emerald-700"
+  1194→                  onClick={handleSendReply}
+  1195→                  disabled={sending || !reply.trim()}
+  1196→                >
+  1197→                  {sending ? (
+  1198→                    <RefreshCw className="h-4 w-4 animate-spin" />
+  1199→                  ) : (
+  1200→                    <Send className="h-4 w-4" />
+  1201→                  )}
+  1202→                </Button>
+  1203→              </div>
+  1204→            )}
+  1205→          </div>
+  1206→        </Card>
+  1207→      </div>
+  1208→    </FadeIn>
+  1209→  );
+  1210→}
+  1211→
+  1212→// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1213→// 6. UserMessagesView
+  1214→// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1215→
+  1216→export function UserMessagesView() {
+  1217→  const [messages, setMessages] = useState<any[]>([]);
+  1218→  const [loading, setLoading] = useState(true);
+  1219→  const [error, setError] = useState(false);
+  1220→  const [markingAll, setMarkingAll] = useState(false);
+  1221→
+  1222→  const fetchMessages = useCallback(async () => {
+  1223→    setLoading(true);
+  1224→    setError(false);
+  1225→    try {
+  1226→      const res = await fetch('/api/user/messages');
+  1227→      if (!res.ok) throw new Error();
+  1228→      const data = await res.json();
+  1229→      setMessages(data.messages || data.data || []);
+  1230→    } catch {
+  1231→      setError(true);
+  1232→      toast.error('خطا در دریافت پیام‌ها');
+  1233→    } finally {
+  1234→      setLoading(false);
+  1235→    }
+  1236→  }, []);
+  1237→
+  1238→  useEffect(() => {
+  1239→    fetchMessages();
+  1240→  }, [fetchMessages]);
+  1241→
+  1242→  const handleMarkAllRead = async () => {
+  1243→    setMarkingAll(true);
+  1244→    try {
+  1245→      const res = await fetch('/api/user/messages', {
+  1246→        method: 'PUT',
+  1247→        headers: { 'Content-Type': 'application/json' },
+  1248→        body: JSON.stringify({}),
+  1249→      });
+  1250→      if (!res.ok) throw new Error();
+  1251→      toast.success('همه پیام‌ها خوانده شد');
+  1252→      fetchMessages();
+  1253→    } catch {
+  1254→      toast.error('خطا در علامت‌گذاری پیام‌ها');
+  1255→    } finally {
+  1256→      setMarkingAll(false);
+  1257→    }
+  1258→  };
+  1259→
+  1260→  const unreadCount = messages.filter((m) => !m.isRead).length;
+  1261→
+  1262→  return (
+  1263→    <FadeIn>
+  1264→      <div dir="rtl" className="space-y-6">
+  1265→        <Card>
+  1266→          <CardHeader className="flex flex-row items-center justify-between">
+  1267→            <div className="flex items-center gap-3">
+  1268→              <CardTitle className="text-base font-bold text-gray-800">پیام‌ها و اعلان‌ها</CardTitle>
+  1269→              {unreadCount > 0 && (
+  1270→                <Badge className="bg-emerald-600 hover:bg-emerald-700">
+  1271→                  {toPersianNum(unreadCount)} خوانده‌نشده
+  1272→                </Badge>
+  1273→              )}
+  1274→            </div>
+  1275→            {unreadCount > 0 && (
+  1276→              <Button
+  1277→n                variant="outline"
+  1278→                size="sm"
+  1279→                className="gap-2 text-emerald-600 hover:text-emerald-700"
+  1280→                onClick={handleMarkAllRead}
+  1281→                disabled={markingAll}
+  1282→              >
+  1283→                {markingAll ? (
+  1284→                  <RefreshCw className="h-4 w-4 animate-spin" />
+  1285→                ) : (
+  1286→                  <CheckCircle2 className="h-4 w-4" />
+  1287→                )}
+  1288→                خواندن همه
+  1289→              </Button>
+  1290→            )}
+  1291→          </CardHeader>
+  1292→          <CardContent>
+  1293→            {loading ? (
+  1294→              <TableSkeleton rows={6} />
+  1295→            ) : error ? (
+  1296→              <ErrorState message="خطا در دریافت پیام‌ها" onRetry={fetchMessages} />
+  1297→            ) : messages.length === 0 ? (
+  1298→              <EmptyState icon={Inbox} message="پیامی وجود ندارد" />
+  1299→            ) : (
+  1300→              <div className="space-y-2">
+  1301→                {messages.map((msg: any, i: number) => (
+  1302→                  <div
+  1303→                    key={msg.id || i}
+  1304→                    className={`flex items-start gap-3 rounded-lg border p-4 transition-colors ${
+  1305→                      msg.isRead
+  1306→                        ? 'border-gray-100 bg-white'
+  1307→                        : 'border-emerald-200 bg-emerald-50/50'
+  1308→                    }`}
+  1309→                  >
+  1310→                    <div className={`mt-0.5 rounded-full p-2 ${msg.isRead ? 'bg-gray-100' : 'bg-emerald-100'}`}>
+  1311→                      {msg.isRead ? (
+  1312→                        <BellOff className="h-4 w-4 text-gray-400" />
+  1313→                      ) : (
+  1314→                        <Bell className="h-4 w-4 text-emerald-600" />
+  1315→                      )}
+  1316→                    </div>
+  1317→                    <div className="flex-1">
+  1318→                      <div className="flex items-center justify-between">
+  1319→                        <h4
+  1320→                          className={`text-sm font-semibold ${
+  1321→                            msg.isRead ? 'text-gray-600' : 'text-gray-800'
+  1322→                          }`}
+  1323→                        >
+  1324→                          {msg.title}
+  1325→                          {!msg.isRead && (
+  1326→                            <Dot className="mr-1 inline h-2 w-2 fill-emerald-500 text-emerald-500" />
+  1327→                          )}
+  1328→                        </h4>
+  1329→                        <span className="text-xs text-gray-400">{formatDate(msg.createdAt)}</span>
+  1330→                      </div>
+  1331→                      <p className="mt-1 text-sm text-gray-500 leading-relaxed">
+  1332→                        {msg.content || msg.body || ''}
+  1333→                      </p>
+  1334→                    </div>
+  1335→                  </div>
+  1336→                ))}
+  1337→              </div>
+  1338→            )}
+  1339→          </CardContent>
+  1340→        </Card>
+  1341→      </div>
+  1342→    </FadeIn>
+  1343→  );
+  1344→}
+  1345→
+  1346→// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1347→// 7. UserReviewsView
+  1348→// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1349→
+  1350→export function UserReviewsView() {
+  1351→  const [reviews, setReviews] = useState<any[]>([]);
+  1352→  const [loading, setLoading] = useState(true);
+  1353→  const [error, setError] = useState(false);
+  1354→  const [form, setForm] = useState({ title: '', content: '', rating: 0 });
+  1355→  const [submitting, setSubmitting] = useState(false);
+  1356→
+  1357→  const fetchReviews = useCallback(async () => {
+  1358→    setLoading(true);
+  1359→    setError(false);
+  1360→    try {
+  1361→      const res = await fetch('/api/user/reviews');
+  1362→      if (!res.ok) throw new Error();
+  1363→      const data = await res.json();
+  1364→      setReviews(data.reviews || data.data || []);
+  1365→    } catch {
+  1366→      setError(true);
+  1367→      toast.error('خطا در دریافت نظرات');
+  1368→    } finally {
+  1369→      setLoading(false);
+  1370→    }
+  1371→  }, []);
+  1372→
+  1373→  useEffect(() => {
+  1374→    fetchReviews();
+  1375→  }, [fetchReviews]);
+  1376→
+  1377→  const handleSubmitReview = async () => {
+  1378→    if (!form.title.trim()) {
+  1379→      toast.error('لطفاً عنوان نظر را وارد کنید');
+  1380→      return;
+  1381→    }
+  1382→    if (!form.content.trim()) {
+  1383→      toast.error('لطفاً متن نظر را وارد کنید');
+  1384→      return;
+  1385→    }
+  1386→    if (form.rating === 0) {
+  1387→      toast.error('لطفاً امتیاز خود را انتخاب کنید');
+  1388→      return;
+  1389→    }
+  1390→    setSubmitting(true);
+  1391→    try {
+  1392→      const res = await fetch('/api/user/reviews', {
+  1393→        method: 'POST',
+  1394→        headers: { 'Content-Type': 'application/json' },
+  1395→        body: JSON.stringify({
+  1396→          title: form.title,
+  1397→          content: form.content,
+  1398→          rating: form.rating,
+  1399→        }),
+  1400→      });
+  1401→      if (!res.ok) throw new Error();
+  1402→      toast.success('نظر شما با موفقیت ثبت شد و پس از تأیید نمایش داده می‌شود');
+  1403→      setForm({ title: '', content: '', rating: 0 });
+  1404→      fetchReviews();
+  1405→    } catch {
+  1406→      toast.error('خطا در ثبت نظر');
+  1407→    } finally {
+  1408→      setSubmitting(false);
+  1409→    }
+  1410→  };
+  1411→
+  1412→  return (
+  1413→    <FadeIn>
+  1414→      <div dir="rtl" className="space-y-6">
+  1415→        {/* Submit Review Form */}
+  1416→        <Card>
+  1417→          <CardHeader>
+  1418→            <CardTitle className="text-base font-bold text-gray-800">ثبت نظر جدید</CardTitle>
+  1419→            <CardDescription>نظر خود را درباره خدمات ما بنویسید</CardDescription>
+  1420→          </CardHeader>
+  1421→          <CardContent>
+  1422→            <div className="space-y-4">
+  1423→              <div className="space-y-2">
+  1424→                <Label>عنوان</Label>
+  1425→                <Input
+  1426→                  placeholder="عنوان نظر خود را وارد کنید"
+  1427→                  value={form.title}
+  1428→                  onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
+  1429→                />
+  1430→              </div>
+  1431→              <div className="space-y-2">
+  1432→                <Label>امتیاز</Label>
+  1433→                <StarRating
+  1434→                  rating={form.rating}
+  1435→                  interactive
+  1436→                  onChange={(r) => setForm((f) => ({ ...f, rating: r }))}
+  1437→                />
+  1438→              </div>
+  1439→              <div className="space-y-2">
+  1440→                <Label>متن نظر</Label>
+  1441→                <Textarea
+  1442→                  placeholder="نظر خود را بنویسید..."
+  1443→                  rows={4}
+  1444→                  value={form.content}
+  1445→                  onChange={(e) => setForm((f) => ({ ...f, content: e.target.value }))}
+  1446→                />
+  1447→              </div>
+  1448→              <Button
+  1449→n                className="w-full bg-emerald-600 hover:bg-emerald-700 sm:w-auto"
+  1450→                onClick={handleSubmitReview}
+  1451→                disabled={submitting}
+  1452→              >
+  1453→                {submitting ? 'در حال ثبت...' : 'ثبت نظر'}
+  1454→              </Button>
+  1455→            </div>
+  1456→          </CardContent>
+  1457→        </Card>
+  1458→
+  1459→        {/* Approved Reviews List */}
+  1460→        <Card>
+  1461→          <CardHeader>
+  1462→            <CardTitle className="text-base font-bold text-gray-800">نظرات کاربران</CardTitle>
+  1463→          </CardHeader>
+  1464→          <CardContent>
+  1465→            {loading ? (
+  1466→              <div className="space-y-4">
+  1467→                {Array.from({ length: 3 }).map((_, i) => (
+  1468→                  <div key={i} className="space-y-2">
+  1469→                    <Skeleton className="h-5 w-40" />
+  1470→                    <Skeleton className="h-4 w-24" />
+  1471→                    <Skeleton className="h-16 w-full" />
+  1472→                  </div>
+  1473→                ))}
+  1474→              </div>
+  1475→            ) : error ? (
+  1476→              <ErrorState message="خطا در دریافت نظرات" onRetry={fetchReviews} />
+  1477→            ) : reviews.length === 0 ? (
+  1478→              <EmptyState icon={MessageSquare} message="هنوز نظری ثبت نشده است" />
+  1479→            ) : (
+  1480→              <div className="space-y-6">
+  1481→                {reviews.map((review: any, i: number) => (
+  1482→                  <div
+  1483→                    key={review.id || i}
+  1484→                    className="rounded-lg border border-gray-100 p-4"
+  1485→                  >
+  1486→                    <div className="flex items-center justify-between">
+  1487→                      <div className="flex items-center gap-3">
+  1488→                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-700">
+  1489→                          {(review.userName || review.user?.name || '?')[0]}
+  1490→                        </div>
+  1491→                        <div>
+  1492→                          <p className="font-semibold text-gray-800">
+  1493→                            {review.userName || review.user?.name || 'کاربر'}
+  1494→                          </p>
+  1495→                          <p className="text-xs text-gray-400">{formatDate(review.createdAt)}</p>
+  1496→                        </div>
+  1497→                      </div>
+  1498→                      <StarRating rating={review.rating || 0} />
+  1499→                    </div>
+  1500→                    <h4 className="mt-3 font-semibold text-gray-700">{review.title}</h4>
+  1501→                    <p className="mt-1 text-sm leading-relaxed text-gray-600">{review.content}</p>
+  1502→                  </div>
+  1503→                ))}
+  1504→              </div>
+  1505→            )}
+  1506→          </CardContent>
+  1507→        </Card>
+  1508→      </div>
+  1509→    </FadeIn>
+  1510→  );
+  1511→}
+  1512→
+  1513→// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1514→// 8. UserWithdrawView
+  1515→// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  1516→
+  1517→export function UserWithdrawView() {
+  1518→  const [balance, setBalance] = useState(0);
+  1519→  const [amount, setAmount] = useState('');
+  1520→  const [submitting, setSubmitting] = useState(false);
+  1521→  const [withdrawals, setWithdrawals] = useState<any[]>([]);
+  1522→  const [loading, setLoading] = useState(true);
+  1523→  const [error, setError] = useState(false);
+  1524→
+  1525→  const fetchData = useCallback(async () => {
+  1526→    setLoading(true);
+  1527→    setError(false);
+  1528→    try {
+  1529→      const res = await fetch('/api/user/dashboard');
+  1530→      if (!res.ok) throw new Error();
+  1531→      const data = await res.json();
+  1532→      setBalance(data.balance ?? 0);
+  1533→      setWithdrawals(data.withdrawals || data.recentWithdrawals || []);
+  1534→    } catch {
+  1535→      setError(true);
+  1536→      toast.error('خطا در دریافت اطلاعات');
+  1537→    } finally {
+  1538→      setLoading(false);
+  1539→    }
+  1540→  }, []);
+  1541→
+  1542→  useEffect(() => {
+  1543→    fetchData();
+  1544→  }, [fetchData]);
+  1545→
+  1546→  const handleWithdraw = async () => {
+  1547→    const numAmount = Number(amount);
+  1548→    if (!numAmount || numAmount <= 0) {
+  1549→      toast.error('لطفاً مبلغ معتبری وارد کنید');
+  1550→      return;
+  1551→    }
+  1552→    if (numAmount > balance) {
+  1553→      toast.error('مبلغ درخواستی بیشتر از موجودی شماست');
+  1554→      return;
+  1555→    }
+  1556→    setSubmitting(true);
+  1557→    try {
+  1558→      const res = await fetch('/api/user/withdraw', {
+  1559→        method: 'POST',
+  1560→        headers: { 'Content-Type': 'application/json' },
+  1561→        body: JSON.stringify({ amount: numAmount }),
+  1562→      });
+  1563→      if (!res.ok) {
+  1564→        const errData = await res.json().catch(() => ({}));
+  1565→        throw new Error(errData.message || 'خطا');
+  1566→      }
+  1567→      toast.success('درخواست برداشت با موفقیت ثبت شد');
+  1568→      setAmount('');
+  1569→      fetchData();
+  1570→    } catch (err: any) {
+  1571→      toast.error(err?.message || 'خطا در ثبت درخواست برداشت');
+  1572→    } finally {
+  1573→      setSubmitting(false);
+  1574→    }
+  1575→  };
+  1576→
+  1577→  const setMaxAmount = () => {
+  1578→    setAmount(String(balance));
+  1579→  };
+  1580→
+  1581→  if (loading) {
+  1582→    return (
+  1583→      <FadeIn>
+  1584→        <div dir="rtl" className="space-y-6">
+  1585→          <Skeleton className="h-40 w-full rounded-xl" />
+  1586→          <Skeleton className="h-60 w-full rounded-xl" />
+  1587→        </div>
+  1588→      </FadeIn>
+  1589→    );
+  1590→  }
+  1591→
+  1592→  if (error) {
+  1593→    return (
+  1594→      <FadeIn>
+  1595→        <ErrorState message="خطا در دریافت اطلاعات" onRetry={fetchData} />
+  1596→      </FadeIn>
+  1597→    );
+  1598→  }
+  1599→
+  1600→  return (
+  1601→    <FadeIn>
+  1602→      <div dir="rtl" className="space-y-6">
+  1603→        {/* Balance Card */}
+  1604→        <Card className="border-emerald-100 bg-gradient-to-l from-emerald-50 to-teal-50">
+  1605→          <CardContent className="py-8">
+  1606→            <div className="flex flex-col items-center gap-3 text-center">
+  1607→              <div className="rounded-full bg-emerald-100 p-3">
+  1608→                <CircleDollarSign className="h-8 w-8 text-emerald-600" />
+  1609→              </div>
+  1610→              <p className="text-sm text-gray-500">موجودی قابل برداشت</p>
+  1611→              <p className="text-3xl font-bold text-emerald-700">{formatPrice(balance)}</p>
+  1612→            </div>
+  1613→          </CardContent>
+  1614→        </Card>
+  1615→
+  1616→        {/* Withdraw Form */}
+  1617→        <Card>
+  1618→          <CardHeader>
+  1619→            <CardTitle className="text-base font-bold text-gray-800">درخواست برداشت</CardTitle>
+  1620→            <CardDescription>مبلغ مورد نظر خود را برای برداشت وارد کنید</CardDescription>
+  1621→          </CardHeader>
+  1622→          <CardContent>
+  1623→            <div className="space-y-4">
+  1624→              <div className="space-y-2">
+  1625→                <Label>مبلغ برداشت (تومان)</Label>
+  1626→                <div className="flex gap-2">
+  1627→                  <Input
+  1628→                    type="number"
+  1629→                    placeholder="مبلغ را وارد کنید"
+  1630→                    value={amount}
+  1631→                    onChange={(e) => setAmount(e.target.value)}
+  1632→                    className="flex-1 text-left"
+  1633→                    dir="ltr"
+  1634→                    min="0"
+  1635→                  />
+  1636→                  <Button variant="outline" onClick={setMaxAmount}>
+  1637→                    حداکثر
+  1638→                  </Button>
+  1639→                </div>
+  1640→                {amount && Number(amount) > balance && (
+  1641→                  <p className="text-xs text-red-500">مبلغ از موجودی بیشتر است</p>
+  1642→                )}
+  1643→              </div>
+  1644→              <Button
+  1645→n                className="w-full bg-emerald-600 hover:bg-emerald-700 sm:w-auto"
+  1646→                onClick={handleWithdraw}
+  1647→                disabled={submitting || !amount || Number(amount) <= 0}
+  1648→              >
+  1649→                {submitting ? (
+  1650→                  <>
+  1651→                    <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
+  1652→                    در حال پردازش...
+  1653→                  </>
+  1654→                ) : (
+  1655→                  <>
+  1656→                    <Banknote className="mr-2 h-4 w-4" />
+  1657→                    ثبت درخواست برداشت
+  1658→                  </>
+  1659→                )}
+  1660→              </Button>
+  1661→            </div>
+  1662→          </CardContent>
+  1663→        </Card>
+  1664→
+  1665→        {/* Past Withdrawals */}
+  1666→        <Card>
+  1667→          <CardHeader>
+  1668→            <CardTitle className="text-base font-bold text-gray-800">سابقه برداشت‌ها</CardTitle>
+  1669→          </CardHeader>
+  1670→          <CardContent>
+  1671→            {withdrawals.length === 0 ? (
+  1672→              <EmptyState icon={Banknote} message="برداشتی ثبت نشده است" />
+  1673→            ) : (
+  1674→              <div className="space-y-3">
+  1675→                {withdrawals.map((w: any, i: number) => (
+  1676→                  <div
+  1677→                    key={w.id || i}
+  1678→                    className="flex items-center justify-between rounded-lg border border-gray-100 p-4"
+  1679→                  >
+  1680→                    <div className="flex items-center gap-3">
+  1681→                      <div className="rounded-lg bg-orange-50 p-2">
+  1682→                        <Banknote className="h-5 w-5 text-orange-600" />
+  1683→                      </div>
+  1684→                      <div>
+  1685→                        <p className="font-semibold text-gray-800">{formatPrice(w.amount)}</p>
+  1686→                        <p className="text-xs text-gray-400">{formatDate(w.createdAt)}</p>
+  1687→                      </div>
+  1688→                    </div>
+  1689→                    <TransactionStatusBadge status={w.status} />
+  1690→                  </div>
+  1691→                ))}
+  1692→              </div>
+  1693→            )}
+  1694→          </CardContent>
+  1695→        </Card>
+  1696→      </div>
+  1697→    </FadeIn>
+  1698→  );
+  1699→}
+  1700→
