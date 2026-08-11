@@ -707,7 +707,7 @@ export function AdminCommissionView() {
         body: JSON.stringify({ rate, isGlobal: true }),
       });
       if (res.ok) {
-        toast.success('نرخ کمیسیون جهانی با موفقیت بروزرسانی شد');
+        toast.success('نرخ کمیسیون عمومی با موفقیت بروزرسانی شد');
         setNewGlobalRate('');
         fetchData();
       } else {
@@ -769,7 +769,7 @@ export function AdminCommissionView() {
           <CardHeader>
             <CardTitle className="text-right flex items-center gap-2">
               <Globe className="h-5 w-5 text-teal-600" />
-              نرخ کمیسیون جهانی
+              نرخ کمیسیون عمومی
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -791,7 +791,7 @@ export function AdminCommissionView() {
                 disabled={saving || !newGlobalRate}
               >
                 {saving ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-                بروزرسانی نرخ جهانی
+                بروزرسانی نرخ عمومی
               </Button>
             </div>
           </CardContent>
@@ -1697,7 +1697,7 @@ export function AdminSettingsView() {
 
   const keyLabels: Record<string, string> = {
     siteName: 'نام سایت',
-    globalCommissionRate: 'نرخ کمیسیون جهانی',
+    globalCommissionRate: 'نرخ کمیسیون عمومی',
     minWithdrawAmount: 'حداقل مبلغ برداشت',
     siteDescription: 'توضیحات سایت',
   };
