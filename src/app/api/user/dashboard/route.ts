@@ -34,23 +34,25 @@ export async function GET() {
     });
 
     // Get effective commission rate
-    const globalSetting = await db.siteSetting.findUnique({ where: { key: 'globalCommissionRate' } });
-    const globalRate = globalSetting ? parseFloat(globalSetting.value) : 5;
+    let globalRate = 5;
+    try {
+      const globalSetting = await db.siteSetting.findUnique({ where: { key: 'globalCommissionRate' } });
+      if (globalSetting) globalRate = parseFloat(globalSetting.value);
+    } catch (e) { console.error('Settings error:', e); }
     const effectiveRate = user.commissionRate !== null ? user.commissionRate : globalRate;
 
     // Monthly earnings for chart
-    const now = new Date();
-    const threeMonthsAgo = new Date(now.getFullYear(), now.getMonth() - 2, 1);
     const monthlyEarnings: Array<{month: string, amount: number}> = [];
     try {
       const threeStr = new Date(now.getFullYear(), now.getMonth() - 2, 1).toISOString();
-      monthlyEarnings.push(...await db.$queryRawUnsafe(`
-        SELECT strftime('%Y-%m', createdAt) as month, SUM(amount) as amount
-        FROM Transaction
-        WHERE userId = '${user.id}' AND type = 'COMMISSION' AND status = 'COMPLETED' AND createdAt >= '${threeStr}'
-        GROUP BY strftime('%Y-%m', createdAt)
+      const rows = await db.$queryRawUnsafe(`
+        SELECT strftime('%Y-%m', "createdAt") as month, SUM("amount") as amount
+        FROM "Transaction"
+        WHERE "userId" = '${user.id}' AND "type" = 'COMMISSION' AND "status" = 'COMPLETED' AND "createdAt" >= '${threeStr}'
+        GROUP BY strftime('%Y-%m', "createdAt")
         ORDER BY month
-      `));
+      `);
+      monthlyEarnings.push(...(rows as any[]));
     } catch (e) { console.error('Monthly earnings error:', e); }
 
     return NextResponse.json({
@@ -70,6 +72,6 @@ export async function GET() {
     });
   } catch (error) {
     console.error('User dashboard error:', error);
-    return NextResponse.json({ error: 'خطا در دریافت اطلاعات' }, { status: 500 });
+    return NextResponse.json({ error: 'خطا در دریافت اطلاعات', detail: String(error) }, { status: 500 });
   }
 }
