@@ -83,7 +83,9 @@ export function RegisterPage() {
   const [loading, setLoading] = useState(false);
 
   const handleRegister = async () => {
-    if (!name || !phone || !password) { toast.error('تمام فیلدها الزامی است'); return; }
+    if (!name) { toast.error('نام و نام خانوادگی الزامی است'); return; }
+    if (!phone) { toast.error('شماره تلفن الزامی است'); return; }
+    if (!password) { toast.error('رمز عبور الزامی است'); return; }
     if (password.length < 6) { toast.error('رمز عبور باید حداقل ۶ کاراکتر باشد'); return; }
     setLoading(true);
     try {
