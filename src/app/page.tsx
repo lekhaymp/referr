@@ -22,8 +22,14 @@ export default function Page() {
           const data = await res.json();
           setUser(data);
           setView(data.role === 'ADMIN' ? 'admin-dashboard' : 'user-dashboard');
+        } else {
+          // Session invalid or expired - redirect to landing
+          setUser(null);
+          setView('landing');
         }
-      } catch {}
+      } catch {
+        setView('landing');
+      }
       setChecking(false);
     })();
   }, []);
