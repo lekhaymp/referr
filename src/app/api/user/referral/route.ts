@@ -19,10 +19,10 @@ export async function GET() {
     const referralEarnings: Array<{referrerId: string, total: number}> = [];
     try {
       referralEarnings.push(...await db.$queryRawUnsafe(`
-        SELECT referrerId, SUM(commission) as total
-        FROM Transaction
-        WHERE referrerId = '${user.id}' AND type = 'COMMISSION' AND status = 'COMPLETED'
-        GROUP BY referrerId
+        SELECT "referrerId", SUM("commission") as total
+        FROM "Transaction"
+        WHERE "referrerId" = '${user.id}' AND "type" = 'COMMISSION' AND "status" = 'COMPLETED'
+        GROUP BY "referrerId"
       `));
     } catch (e) { /* no earnings yet */ }
 

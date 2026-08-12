@@ -56,8 +56,17 @@ export function AdminDashboardView() {
     setLoading(true);
     try {
       const res = await fetch('/api/admin/stats');
-      if (res.ok) setStats(await res.json());
-    } catch {} finally { setLoading(false); }
+      if (res.ok) {
+        setStats(await res.json());
+      } else {
+        const d = await res.json().catch(() => ({}));
+        console.error('Stats API error:', res.status, d);
+        toast.error(d.error || 'خطا در دریافت آمار');
+      }
+    } catch (e) {
+      console.error('Stats fetch error:', e);
+      toast.error('خطا در اتصال به سرور');
+    } finally { setLoading(false); }
   };
 
   const loadLoginLogs = async () => {
@@ -72,7 +81,18 @@ export function AdminDashboardView() {
   };
 
   if (loading) return <div className="flex items-center justify-center h-96"><div className="animate-spin w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full" /></div>;
-  if (!stats) return <div className="text-center py-20 text-gray-500">خطا در بارگذاری</div>;
+  if (!stats) return (
+    <div className="flex flex-col items-center justify-center py-20 text-center">
+      <div className="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mb-4">
+        <Activity className="w-8 h-8 text-red-400" />
+      </div>
+      <p className="text-gray-600 mb-4">خطا در بارگذاری اطلاعات</p>
+      <Button variant="outline" onClick={loadStats} className="gap-2">
+        <RefreshCw className="w-4 h-4" />
+        تلاش مجدد
+      </Button>
+    </div>
+  );
 
   const statCards = [
     { title: 'کل کاربران', value: toPersianNum(stats.totalUsers || 0), icon: Users, color: 'from-emerald-500 to-teal-600', sub: 'ثبت‌نام شده' },

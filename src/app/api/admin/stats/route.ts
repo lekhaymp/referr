@@ -24,12 +24,12 @@ export async function GET() {
       const sixMonthsAgo = new Date(now.getFullYear(), now.getMonth() - 5, 1).toISOString();
       monthlyData.push(...await db.$queryRawUnsafe(`
         SELECT 
-          strftime('%Y-%m', createdAt) as month,
-          SUM(CASE WHEN type = 'PURCHASE' AND status = 'COMPLETED' THEN amount ELSE 0 END) as revenue,
-          SUM(CASE WHEN type = 'COMMISSION' AND status = 'COMPLETED' THEN amount ELSE 0 END) as commissions
-        FROM Transaction
-        WHERE createdAt >= '${sixMonthsAgo}'
-        GROUP BY strftime('%Y-%m', createdAt)
+          strftime('%Y-%m', "createdAt") as month,
+          SUM(CASE WHEN "type" = 'PURCHASE' AND "status" = 'COMPLETED' THEN "amount" ELSE 0 END) as revenue,
+          SUM(CASE WHEN "type" = 'COMMISSION' AND "status" = 'COMPLETED' THEN "amount" ELSE 0 END) as commissions
+        FROM "Transaction"
+        WHERE "createdAt" >= '${sixMonthsAgo}'
+        GROUP BY strftime('%Y-%m', "createdAt")
         ORDER BY month
       `));
     } catch (e) { console.error('Monthly data error:', e); }
@@ -50,12 +50,12 @@ export async function GET() {
     const topReferrers: Array<{id: string, name: string, referralCode: string, totalEarnings: number, referralCount: number}> = [];
     try {
       topReferrers.push(...await db.$queryRawUnsafe(`
-        SELECT u.id, u.name, u.referralCode, u.totalEarnings, COUNT(r.id) as referralCount
-        FROM User u
-        LEFT JOIN User r ON r.referredBy = u.id
-        WHERE u.role = 'USER'
-        GROUP BY u.id
-        ORDER BY u.totalEarnings DESC
+        SELECT u."id", u."name", u."referralCode", u."totalEarnings", COUNT(r."id") as referralCount
+        FROM "User" u
+        LEFT JOIN "User" r ON r."referredBy" = u."id"
+        WHERE u."role" = 'USER'
+        GROUP BY u."id"
+        ORDER BY u."totalEarnings" DESC
         LIMIT 5
       `));
     } catch (e) { console.error('Top referrers error:', e); }
